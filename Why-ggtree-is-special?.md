@@ -203,11 +203,13 @@ In `ggtree`, it's very easy to reproduce such figure.
 g <- ggtree(x@trees[[1]], right=T) + theme_tree2()
 ## convert x axis to corresponding date
 g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
-g <- g + theme(panel.grid.major = element_line(color="grey"), panel.grid.major.y=element_blank())
+g <- g + theme(panel.grid.major = element_line(color="grey"), 
+               panel.grid.major.y=element_blank())
 ## attach additional information to tree view via %<+% operator that created in ggtree
 loc <- data.frame(tip=tree$tip.label, location=x@individuals)
 g <- g %<+% loc
-g + geom_tippoint(aes(color=location), size=3, alpha=.75) + theme(legend.position="right")
+g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
+    theme(legend.position="right")
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/reproduce_outbreaktools.png)
 
