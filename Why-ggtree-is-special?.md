@@ -23,5 +23,19 @@ It stopped updating since 2012 and the alignment part is not yet implemented.
 
 > PS. Viewing phylogenetic tree with alignment is supported in `ggtree`.
 
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.28.46.png)
 
+For the tree viewer, it mimic the function call of `plot.phylo` defined in `ape`. The [ggphylo](https://github.com/gjuggler/ggphylo/blob/master/R/tree.plot.r) function is complex and how to view a tree is pre-defined with parameter to control it's behavior. 
+
+As showed in the screenshot, it created several `data.frame` and the tree was draw by `q <- ggplot(lines.df)`. `ggphylo` parses a tree as a collection of lines which is meaningless (information only related to taxa).
+
+## OutbreakTools
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2011.39.41.png)
+
+[OutbreakTools](https://github.com/cran/OutbreakTools) is designed for disease outbreak analysis and viewing phylogenetic tree is not their major focus.
+
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2014.11.27.png)
+
+As showed in the screenshot, it has similar design as in `ggphylo` that creates several `data.frame` and draws the tree via `r p <- ggplot(data=df.edge)`.  
+ 
 
