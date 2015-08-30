@@ -75,3 +75,73 @@ It draw horizontal lines followed by vertical lines.
 
 As I mentioned in the beginning, only `ggtree` supports grammar of graphics.
 
+In `ggphylo`:
+
+```r
+  lines.df <- subset(layout.df, type=='line')
+  nodes.df <- subset(layout.df, type=='node')
+  labels.df <- subset(layout.df, type=='label')
+  internal.labels.df <- subset(layout.df, type=='internal.label')
+  q <- ggplot(lines.df)
+
+      geom.fn <- switch(aes.type,
+        line='geom_joinedsegment',
+        node='geom_point',
+        label='geom_text',
+        internal.label='geom_text'
+      )
+      q <- q + do.call(geom.fn, geom.list)
+```
+
+In `OutbreakTools`:
+```r
+
+    ggphy <- phylo2ggphy(phylo, tip.dates = tip.dates, branch.unit = branch.unit)
+
+
+    ##TODO: allow edge and node attributes and merge with df.edge and df.node
+    df.tip <- ggphy[[1]]
+    df.node <- ggphy[[2]]
+    df.edge <- ggphy[[3]]
+
+    p <- ggplot(data = df.edge)
+    p <- p + geom_segment(data = df.edge, aes(x = x.beg, xend = x.end, y = y.beg, yend = y.end), lineend = "round")
+    p <- p + scale_y_continuous("", breaks = NULL)
+
+    if (show.tip.label) {
+        p <- p + geom_text(data = df.tip, aes(x = x, y = y, label = label), hjust = 0, size = tip.label.size)
+    }
+```
+
+In `phyloseq`:
+```r
+  treeSegs <- tree_layout(phy_tree(physeq), ladderize=ladderize)
+  edgeMap = aes(x=xleft, xend=xright, y=y, yend=y)
+  vertMap = aes(x=x, xend=x, y=vmin, yend=vmax)
+  # Initialize phylogenetic tree.
+  # Naked, lines-only, unannotated tree as first layers. Edge (horiz) first, then vertical.
+  p = ggplot(data=treeSegs$edgeDT) + geom_segment(edgeMap) + 
+    geom_segment(vertMap, data=treeSegs$vertDT)
+
+  if(!is.null(label.tips)){
+    # `tiplabDT` has only one row per tip, the farthest horizontal
+    # adjusted position (one for each taxa)
+    tiplabDT = dodgeDT
+    tiplabDT[, xfartiplab:=max(xdodge), by=OTU]
+    tiplabDT <- tiplabDT[h.adj.index==1, .SD, by=OTU]
+    if(!is.null(color)){
+      if(color %in% sample_variables(physeq, errorIfNULL=FALSE)){
+        color <- NULL
+      }
+    }
+    labelMap <- NULL
+    if(justify=="jagged"){
+      labelMap <- aes_string(x="xfartiplab", y="y", label=label.tips, color=color)
+    } else {
+      labelMap <- aes_string(x="max(xfartiplab, na.rm=TRUE)", y="y", label=label.tips, color=color)
+    }
+    # Add labels layer to plotting object.
+    p <- p + geom_text(labelMap, tiplabDT, size=I(text.size), hjust=-0.1, na.rm=TRUE)
+  } 
+```
+
