@@ -155,7 +155,7 @@ For example, in `OutbreakTools`
     }
 ```
 
-If `show.tip.label = FALSE`, the `df.tip` will be throw away after `p` was returned.
+If `show.tip.label = FALSE`, the `df.tip` will be throw away when `p` was returned.
 
 ## The design of `ggtree`
 
