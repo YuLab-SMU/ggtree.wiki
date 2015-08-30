@@ -205,7 +205,8 @@ g <- ggtree(x@trees[[1]], right=T) + theme_tree2()
 g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
 g <- g + theme(panel.grid.major = element_line(color="grey"), 
                panel.grid.major.y=element_blank())
-## attach additional information to tree view via %<+% operator that created in ggtree
+## attach additional information to tree view via %<+% operator 
+## that was created in ggtree
 loc <- data.frame(tip=tree$tip.label, location=x@individuals)
 g <- g %<+% loc
 g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
