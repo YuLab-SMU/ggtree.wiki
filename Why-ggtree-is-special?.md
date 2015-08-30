@@ -36,6 +36,22 @@ As showed in the screenshot, it created several `data.frame` and the tree was dr
 
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2014.11.27.png)
 
-As showed in the screenshot, it has similar design as in `ggphylo` that creates several `data.frame` and draws the tree via `r p <- ggplot(data=df.edge)`.  
+As showed in the screenshot, it has similar design as in `ggphylo` that creates several `data.frame` and draws the tree via `p <- ggplot(data=df.edge)`. It also parse a tree as a collection of lines.
+
+## phyloseq
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.18.33.png)
+
+[phyloseq](https://github.com/joey711/phyloseq) is designed for viewing microbiome census data. 
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-30%2018.34.28.png)
+
+The tree viewer defined in `phyloseq` only applied to `phyloseq` class. It can be used to view tree parsed by `newick` file.
+
+Internally, it called `ape` to calculate edge positions.
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.46.20.png)
+
+It draw horizontal lines followed by vertical lines.
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
+
+
  
 
