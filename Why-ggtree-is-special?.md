@@ -34,6 +34,10 @@ As showed in the screenshot, it created several `data.frame` and the tree was dr
 
 [OutbreakTools](https://github.com/cran/OutbreakTools) is designed for disease outbreak analysis and viewing phylogenetic tree is not their major focus.
 
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-30%2018.41.00.png)
+
+The tree view function `plotggphy` is only applicable to `obkData` class defined within this package.
+
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2014.11.27.png)
 
 As showed in the screenshot, it has similar design as in `ggphylo` that creates several `data.frame` and draws the tree via `p <- ggplot(data=df.edge)`. It also parse a tree as a collection of lines.
@@ -52,6 +56,9 @@ Internally, it called `ape` to calculate edge positions.
 It draw horizontal lines followed by vertical lines.
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
 
-
- 
-
+## Common drawbacks 
+1. designed for specific need
+   + ggphylo for alignment (not implemented yet).
+   + OutbreakTools for outbreak data.
+   + phyloseq for microbiome census data 
+2. not applicable for widely use tree file format
