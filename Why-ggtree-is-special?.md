@@ -72,7 +72,7 @@ It draw horizontal lines followed by vertical lines.
 >Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` supports grammar of graphics, while others only implemented tree viewer for specific need. 
 
 
-As I mentioned in the beginning, only `ggtree` supports grammar of graphics.
+As I mentioned at the beginning, only `ggtree` supports grammar of graphics.
 
 In `ggphylo`:
 
