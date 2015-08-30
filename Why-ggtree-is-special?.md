@@ -2,7 +2,7 @@ The innovation of `ggtree` including
 
 + parsing data from several evolution software.
     * not only for visualization in `ggtree`, but also bring these data to `R` user for further analysis (e.g. summarization, visualization)
-+ viewing and annotating phylogenetic tree programmatically in `R`.
++ viewing and annotating phylogenetic tree, programmatically in `R`.
 + support grammar of graphics implemented in `ggplot2`. 
 
 see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
