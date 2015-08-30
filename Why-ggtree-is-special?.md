@@ -58,7 +58,13 @@ It draw horizontal lines followed by vertical lines.
 
 ## Common drawbacks 
 1. designed for specific need
-   + ggphylo for alignment (not implemented yet).
-   + OutbreakTools for outbreak data.
+   + ggphylo for alignment (not implemented yet)
+   + OutbreakTools for outbreak data
    + phyloseq for microbiome census data 
 2. not applicable for widely use tree file format
+   + plotggphy in OutbreakTools assumes input as an instance of obkData
+   + plot_tree in phyloseq assumes input as an instance of phyloseq
+3. not extensible
+   + tree is draw by lines, but information is related to taxa (nodes & tips)
+   + data was separated in different data.frame/data.table, make it impossible for user to further modify the tree
+
