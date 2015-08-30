@@ -22,6 +22,7 @@ In this figure, it use `Date` as x-axis and annotate the tree with `Location`. I
 In `ggtree`, it's very easy to reproduce such figure by adding a layer of location information.
 
 ```r
+library(ggtree)
 g <- ggtree(x@trees[[1]], right=T) + theme_tree2()
 ## convert x axis to corresponding date
 g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
