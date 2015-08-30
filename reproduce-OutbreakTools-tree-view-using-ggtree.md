@@ -23,16 +23,27 @@ In `ggtree`, it's very easy to reproduce such figure by adding a layer of locati
 
 ```r
 library(ggtree)
-g <- ggtree(x@trees[[1]], right=T) + theme_tree2()
+tree <- x@trees[[1]]
+g <- ggtree(tree, right=T) + theme_tree2()
 ## convert x axis to corresponding date
 g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
 g <- g + theme(panel.grid.major = element_line(color="grey"), 
                panel.grid.major.y=element_blank())
+
+## extract location info
+meta.df <- x@dna@meta
+meta.df <- data.frame(taxa=rownames(meta.df), meta.df)
+loc <- x@individuals
+loc <- data.frame(individualID=rownames(loc), loc)
+meta_loc <- merge(meta.df, loc, by="individualID")
+meta_loc <- meta_loc[,-1]
+
 ## attach additional information to tree view via %<+% operator 
 ## that was created in ggtree
-loc <- data.frame(tip=tree$tip.label, location=x@individuals)
-g <- g %<+% loc
+g <- g %<+% meta_loc
+
 g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
-    theme(legend.position="right")
+    theme(legend.position="right") + 
+      scale_color_brewer("location", palette="Spectral")
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/reproduce_outbreaktools.png)
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/1ba5ab98e5330ddc4082161258927470ae0dbaec/Bioconductor/ggtree/reproduce_outbreaktools.png)
