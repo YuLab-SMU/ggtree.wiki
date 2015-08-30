@@ -57,7 +57,7 @@ Internally, it called `ape` to calculate edge positions.
 
 It draw horizontal lines followed by vertical lines.
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
-
+ 
 ## Common drawbacks 
 1. designed for specific need
    + ggphylo for alignment (not implemented yet)
@@ -146,9 +146,9 @@ In `phyloseq`:
   } 
 ```
 
-These tree view functions are just plot functions. Although they use `ggplot2` and we can for example use `theme` to change background, `scale_X` function to change xy axis break points and we can add nonsense layer above the tree just as we can produce grammar correct sentence that is nonsense, this is not the philosophy of grammar of graphics. 
+These tree view functions are just other ordinary plot functions. Although they use `ggplot2` and we can for example use `theme` to change background, `scale_X` function to change XY axis and we can add nonsense layer above the tree just as we can produce grammar correct sentence that is nonsense, this is not the philosophy of grammar of graphics. We want to add layer that related to taxa in the tree, which is mostly impossible with these implementations.
 
-The tree view can only be controlled via pre-defined parameters. As the code showed above, if we create a tree without labels we can't add a layer of tip labels since the information is created within the function and we don't have that information (we only have the positions of lines after the tree was draw).
+The tree view can only be controlled via pre-defined parameters. As the code showed above, if we create a tree without labels we can't even add a layer of tip labels since the information is created within the function and we don't have that information (we only have the positions of lines after the tree was draw).
 
 For example, in `OutbreakTools`
 ```r
@@ -157,8 +157,37 @@ For example, in `OutbreakTools`
     }
 ```
 
-If `show.tip.label = FALSE`, the `df.tip` will be throw away when `p` was returned.
+If `show.tip.label = FALSE`, the `df.tip` will be throw away when `p` was returned. Then it's impossible to add tip label. The only way is pass `show.tip.label=TRUE` at the very beginning when calling `plotggphy`. The implementations in `ggphylo` and `phyloseq` are similar. User have no idea to add related information if they are not pre-defined in those functions. 
+
 
 ## The design of `ggtree`
 
+`ggtree` is different with the following features:
+
++ extending `ggplot`
++ parse tree as a collection of taxa
+
+Firstly we separating parsing tree (including common software output) from visualization. Secondly We didn't create complex `plot` function, instead we extending `ggplot` to support tree objects.
+
+Tree is viewing via `geom_tree` layer that created in `ggtree` and complex tree view can be achieved via adding annotation layers that freely controlled by users. 
+
+
+
+Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all special cases that can be easily implemented by a few layers using `ggtree`.
+
+### OutbreakTools example
+```r
+library(OutbreakTools)
+data(FluH1N1pdm2009)
+attach(FluH1N1pdm2009)
+
+x <- new("obkData", individuals = individuals, dna = FluH1N1pdm2009$dna,
+      dna.individualID = samples$individualID, dna.date = samples$date,
+      trees = FluH1N1pdm2009$trees)
+
+p <- plotggphy(x, ladderize = TRUE, branch.unit = "year",
+               tip.color = "location", tip.size = 3, tip.alpha = 0.75)
+```
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
+ 
 
