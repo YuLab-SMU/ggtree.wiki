@@ -5,6 +5,8 @@ The innovation of `ggtree` including
 + viewing and annotating phylogenetic tree programmatically in `R`.
 + support grammar of graphics implemented in `ggplot2`. 
 
+see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
+
 It's differ from other tree viewers which contain pre-defined specific cases of tree view. `ggtree` doesn't define how annotation should be presented. Users have no restriction of presenting data in their favorite way and complex tree view can be achieved via multiple layers of annotation.
 
 The grammar is extended from `ggplot2` which has been widely used in [biomedince and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in this field already familiar with the grammar.
@@ -14,5 +16,12 @@ There are several packages that implemented tree viewer using `ggplot2`, includi
 Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` supports grammar of graphics, while others only implemented tree viewer for specific need. 
 
 ## ggphylo
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2011.47.36.png)
+This package is designed for viewing phylogenetic tree with alignment.
+It stopped updating since 2012 and the alignment part is not yet implemented.
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.41.25.png)
+
+> PS. Viewing phylogenetic tree with alignment is supported in `ggtree`.
+
 
 
