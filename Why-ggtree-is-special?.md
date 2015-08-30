@@ -1,6 +1,18 @@
-The innovation of `ggtre` including 
+The innovation of `ggtree` including 
 
++ parsing data from several evolution software.
+    * not only for visualization in `ggtree`, but also bring these data to `R` user for further analysis (e.g. summation, visualization)
 + viewing and annotating phylogenetic tree programmatically in `R`.
-+ parsing data from several evolution software
-    * not only for visualization in `ggtree`, but also bring the data to `R` user for further analysis (e.g. summation, visualization).
++ support grammar of graphics implemented in `ggplot2`. 
+
+It's differ from other tree viewers which contain pre-defined specific cases of tree view. `ggtree` doesn't define how annotation should be presented. Users have no restriction of presenting data in their favorite way and complex tree view can be achieved via multiple layers of annotation.
+
+The grammar is extended from `ggplot2` which has been widely used in [biomedince and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in this field already familiar with the grammar.
+
+There are several packages that implemented tree viewer using `ggplot2`, including [ggphylo](https://github.com/gjuggler/ggphylo), [OutbreakTools](http://cran.fhcrc.org/web/packages/OutbreakTools/index.html) and [phyloseq](http://bioconductor.org/packages/release/bioc/html/phyloseq.html).
+
+Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` supports grammar of graphics, while others only implemented tree viewer for specific need. 
+
+## ggphylo
+
 
