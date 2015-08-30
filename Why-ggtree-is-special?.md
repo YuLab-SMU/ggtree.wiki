@@ -171,6 +171,12 @@ Firstly we separating parsing tree (including common software output) from visua
 
 Tree is viewing via `geom_tree` layer that created in `ggtree` and complex tree view can be achieved via adding annotation layers that freely controlled by users. 
 
+~~update example here~~
+
+
+
+
+
 
 
 Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all special cases that can be easily implemented by a few layers using `ggtree`.
@@ -189,5 +195,19 @@ p <- plotggphy(x, ladderize = TRUE, branch.unit = "year",
                tip.color = "location", tip.size = 3, tip.alpha = 0.75)
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
- 
+
+In this figure, it use `Date` as x-axis and annotate the tree with `Location`. In epidemic `time` and `location` that isolate the virus is important information and `plotggphy` is designed for viewing such information.
+
+In `ggtree`, it's very easy to reproduce such figure.
+```r
+g <- ggtree(x@trees[[1]], right=T) + theme_tree2()
+## convert x axis to corresponding date
+g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
+g <- g + theme(panel.grid.major = element_line(color="grey"), panel.grid.major.y=element_blank())
+## attach additional information to tree view via %<+% operator that created in ggtree
+loc <- data.frame(tip=tree$tip.label, location=x@individuals)
+g <- g %<+% loc
+g + geom_tippoint(aes(color=location), size=3, alpha=.75) + theme(legend.position="right")
+```
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/reproduce_outbreaktools.png)
 
