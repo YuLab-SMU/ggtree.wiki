@@ -176,7 +176,7 @@ Tree is viewing via `geom_tree` layer that created in `ggtree` and complex tree 
 
 Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all special cases that can be easily implemented by a few layers using `ggtree`.
 
-+ [reproduce OutbreakTools tree view using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-OutbreakTools-tree-view-using-ggtree)
++ [reproduce OutbreakTools tree view using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-OutbreakTools-example-using-ggtree)
 
 
 
