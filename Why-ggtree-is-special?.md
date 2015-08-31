@@ -1,6 +1,6 @@
 ### `ggtree` innovations
 
-Innovations by `ggtree` include.
+Innovations within `ggtree` include.
 
 + parsing data from several evolution software
     * not only for visualization in `ggtree`, but also bring these data to `R` user for further analysis (e.g. summarization, visualization)
@@ -12,6 +12,8 @@ Innovations by `ggtree` include.
 see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
 
 It's different from other tree viewers which all limit a user to pre-defined specific cases of tree views. `ggtree` doesn't define how annotation should be presented. Users have no restrictions on presenting data in their favorite way, and complex tree views can be achieved via multiple layers of annotation.
+
+### Extends ggplot2 Grammar of Graphics
 
 The `ggtree` grammar extends `ggplot2` which is widely used in [biomedicine and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in these fields are already familiar with the grammar of graphics.
 
