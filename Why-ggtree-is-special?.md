@@ -1,4 +1,4 @@
-### `ggtree` innovations
+## `ggtree` innovations
 
 Innovations within `ggtree` include.
 
@@ -13,7 +13,7 @@ see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
 
 It's different from other tree viewers which all limit a user to pre-defined specific cases of tree views. `ggtree` doesn't define how annotation should be presented. Users have no restrictions on presenting data in their favorite way, and complex tree views can be achieved via multiple layers of annotation.
 
-### Extends ggplot2 Grammar of Graphics
+## Extends ggplot2 Grammar of Graphics
 
 The `ggtree` grammar extends `ggplot2` which is widely used in [biomedicine and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in these fields are already familiar with the grammar of graphics.
 
@@ -21,7 +21,8 @@ There are several packages that implement tree viewers using `ggplot2`, includin
 
 Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` fully supports grammar of graphics, while others only implement a limited tree viewer designed for a specific need. 
 
-## ggphylo
+## Comparison to Other Packages
+### ggphylo
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2011.47.36.png)
 This package is designed for viewing phylogenetic tree with alignment.
 It stopped updating since 2012 and the alignment part is not yet implemented.
@@ -35,7 +36,7 @@ For the tree viewer, it mimic the function call of `plot.phylo` defined in `ape`
 
 As showed in the screenshot, it created several `data.frame` and the tree was draw by `q <- ggplot(lines.df)`. `ggphylo` parses a tree as a collection of lines which is meaningless (information only related to taxa).
 
-## OutbreakTools
+### OutbreakTools
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2011.39.41.png)
 
 [OutbreakTools](https://github.com/cran/OutbreakTools) is designed for disease outbreak analysis and viewing phylogenetic tree is not their major focus.
@@ -48,7 +49,7 @@ The tree view function `plotggphy` is only applicable to `obkData` class defined
 
 As showed in the screenshot, it has similar design as in `ggphylo` that creates several `data.frame` and draws the tree via `p <- ggplot(data=df.edge)`. It also parse a tree as a collection of lines.
 
-## phyloseq
+### phyloseq
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.18.33.png)
 
 [phyloseq](https://github.com/joey711/phyloseq) is designed for viewing microbiome census data. 
@@ -62,7 +63,7 @@ Internally, it called `ape` to calculate edge positions.
 It draw horizontal lines followed by vertical lines.
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
  
-## Common drawbacks 
+### Common drawbacks 
 1. designed for specific need
    + ggphylo for alignment (not implemented yet)
    + OutbreakTools for outbreak data
