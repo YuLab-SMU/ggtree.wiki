@@ -39,7 +39,7 @@ p + geom_text(data=d2, aes(label=Genus), hjust=-.3, na.rm=T, size=4)
 Although `Abundance` points were adjusted to prevent overlap, it's hard to detect pattern in this figure.
 
 We believe using `gheatmap` is more easy to interpret the data.
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq2.png).
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq2.png)
 
 We can also use dots to encode more information with aligning them vertically by `SampleType`. This is a better way and more easy to interpret.
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq3.png)
