@@ -33,7 +33,7 @@ do.call(ggphylo, plot.args)
 
 ## reproduce using ggtree
 In `ggtree`, `multiPhylo` object is supported.
-```
+```r
 require(ggplot2)
 require(ggtree)
 
