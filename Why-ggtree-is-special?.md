@@ -1,4 +1,6 @@
-The innovation of `ggtree` including 
+### `ggtree` innovations
+
+Innovations by `ggtree` include.
 
 + parsing data from several evolution software
     * not only for visualization in `ggtree`, but also bring these data to `R` user for further analysis (e.g. summarization, visualization)
@@ -9,13 +11,13 @@ The innovation of `ggtree` including
 
 see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
 
-It's differ from other tree viewers which contain pre-defined specific cases of tree view. `ggtree` doesn't define how annotation should be presented. Users have no restriction of presenting data in their favorite way and complex tree view can be achieved via multiple layers of annotation.
+It's different from other tree viewers which all limit a user to pre-defined specific cases of tree views. `ggtree` doesn't define how annotation should be presented. Users have no restrictions on presenting data in their favorite way, and complex tree views can be achieved via multiple layers of annotation.
 
-The grammar is extended from `ggplot2` which has been widely used in [biomedince and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in this field already familiar with the grammar.
+The `ggtree` grammar extends `ggplot2` which is widely used in [biomedicine and ecology](https://github.com/hadley/ggplot2/wiki/Publication-list). Many researchers in these fields are already familiar with the grammar of graphics.
 
-There are several packages that implemented tree viewer using `ggplot2`, including [ggphylo](https://github.com/gjuggler/ggphylo), [OutbreakTools](http://cran.fhcrc.org/web/packages/OutbreakTools/index.html) and [phyloseq](http://bioconductor.org/packages/release/bioc/html/phyloseq.html).
+There are several packages that implement tree viewers using `ggplot2`, including [ggphylo](https://github.com/gjuggler/ggphylo), [OutbreakTools](http://cran.fhcrc.org/web/packages/OutbreakTools/index.html) and [phyloseq](http://bioconductor.org/packages/release/bioc/html/phyloseq.html).
 
-Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` supports grammar of graphics, while others only implemented tree viewer for specific need. 
+Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` fully supports grammar of graphics, while others only implement a limited tree viewer designed for a specific need. 
 
 ## ggphylo
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2011.47.36.png)
