@@ -7,6 +7,7 @@ require(ggphylo)
 
 tree.list = rmtree(3, 20)
 ggphylo(tree.list)
+```
 
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/ggphylo.png)
 
