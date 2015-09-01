@@ -8,6 +8,11 @@ Innovations within `ggtree` include.
     * other `R` packages that can view phylogenetic tree only contains plot functions for special cases, including those implemented with `ggplot2`
 + support grammar of graphics implemented in `ggplot2`
     * only `ggtree` supports grammar of graphics for phylogenetic tree annotation
+    * unlike other packages defined functions for specific cases with pre-defined style, functions implemented in `ggtree` are only building block to facilitate users to create their tree view
+    * users have no restriction to annotate tree, even with their own data
++ two dimension tree
+    * re-scale y-axis to view the changes along branches
+    * to my knowledge, not implemented elsewhere 
 
 see [user comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
 
