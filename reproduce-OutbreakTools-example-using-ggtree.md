@@ -88,4 +88,6 @@ print(bm)
 
 qplot(y=time, data=bm, color=expr)  + ggtitle("run time comparison")
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/1ba5ab98e5330ddc4082161258927470ae0dbaec/Bioconductor/ggtree/ggtree_OutbreakTools_time.png)
+
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/Bioconductor/ggtree/ggtree_OutbreakTools_time.png)
+
