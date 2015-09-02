@@ -156,7 +156,7 @@ In `phyloseq`:
   } 
 ```
 
-These tree view functions are just other ordinary plot functions. Although they use `ggplot2` and we can for example use `theme` to change background, `scale_X` function to change XY axis and we can add nonsense layer above the tree just as we can produce grammar correct sentence that is nonsense, this is not the philosophy of grammar of graphics. We want to add layer that related to taxa in the tree, which is mostly impossible with these implementations.
+These tree view functions are just other ordinary plot functions. Although they use `ggplot2` and we can for example use `theme` to change background, `scale_X` function to change XY axis and we can add nonsense layer above the tree just as we can produce grammar correct sentence that is nonsense. This is not the philosophy of grammar of graphics. We want to add layer that related to taxa in the tree, which is mostly impossible with these implementations.
 
 The tree view can only be controlled via pre-defined parameters. As the code showed above, if we create a tree without labels we can't even add a layer of tip labels since the information is created within the function and we don't have that information (we only have the positions of lines after the tree was draw).
 
