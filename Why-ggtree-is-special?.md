@@ -78,7 +78,7 @@ It draw horizontal lines followed by vertical lines.
    + plot_tree in phyloseq assumes input as an instance of phyloseq
 3. not extensible
    + tree is draw by lines, but information is related to taxa (nodes & tips)
-   + data was separated in different data.frame/data.table, make it impossible for user to further modify the tree
+   + tree data (lines, nodes, labels) was separated in different data.frame/data.table, make it impossible for user to further modify the tree
 
 
 >Using `ggplot2` can't guarantee that the grammar of graphics is supported. Among these packages, only `ggtree` supports grammar of graphics, while others only implemented tree viewer for specific need. 
