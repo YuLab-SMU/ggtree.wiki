@@ -56,11 +56,13 @@ xx=new("raxml", phylo=x, bootstrap=data.frame(node=1:getNodeNum(x),
        )
 ggtree(xx, aes(color=bootstrap), ladderize=F, size=1.2) + 
       geom_point(aes(size=pop.size), subset=.(bootstrap>50), color="black") + 
-         scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
-            scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
-               theme_tree2(legend.position="right") 
+        geom_text(aes(label=node), subset=.(!isTip), size=3, color="grey50", hjust=-.5) + 
+          geom_tiplab(color="black", hjust=-.5, size=3) +           
+            scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
+              scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
+                theme_tree2(legend.position="right") 
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo_example.png)
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo_example2.png)
 
 
 ## benchmark
@@ -90,9 +92,11 @@ draw_ggtree <- function(x, bootstraps, pop.size) {
 
 	ggtree(xx, aes(color=bootstrap), ladderize=F, size=1.2) + 
     	  geom_point(aes(size=pop.size), subset=.(bootstrap>50), color="black") + 
-        	 scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
-            	scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
-               		theme_tree2(legend.position="right") 
+            geom_text(aes(label=node), subset=.(!isTip), size=3, color="grey50", hjust=-.5) + 
+              geom_tiplab(color="black", hjust=-.5, size=3) +           
+                scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
+                  scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
+                    theme_tree2(legend.position="right") 
 }
 
 require(microbenchmark)
