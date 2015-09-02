@@ -189,6 +189,17 @@ ggplot(tr, aes(x, y)) + geom_tree()
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot2.png)
 
+The `ggtree` function is just a shortcut of `ggplot() + geom_tree() + xlab(NULL)+ylab(NULL) + theme_tree()`.
+
+We parse a tree as a collection of taxa, and only taxa (node) position was recorded. This make it easy to add information related to taxa (label, clade probability, bootstrap value, dN/dS, etc.).
+
+```r
+ggplot(tr, aes(x, y)) + geom_tree() + geom_point() + geom_tiplab()
+```
+
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot.png)
+
+
 ~~update example here~~
 
 
