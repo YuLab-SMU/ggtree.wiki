@@ -190,4 +190,6 @@ Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all spec
 
 
 
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/run_time.png)
+
 
