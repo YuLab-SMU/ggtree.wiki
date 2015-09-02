@@ -196,12 +196,11 @@ We parse a tree as a collection of taxa, and only taxa (node) position was recor
 ```r
 ggplot(tr, aes(x, y)) + geom_tree() + geom_point() + geom_tiplab()
 ```
-
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot.png)
 
+`ggtree` creates many help functions (e.g. `geom_tiplap()` in the example for adding tip labels) to highlight clade, annotate clade, classify taxa, rotate clade, rescale clade *etc.*. Although these functionalities can be found elsewhere, unlike software, functions implemented in `ggtree` are only building blocks and users have no restriction of employing these functionalities to create their own style to view a tree.
 
-~~update example here~~
-
+Output files of common software are supported and evolution evidences can be viewed directly in a new layer. Results of different software analyzing a same tree can be merged. This make it easy to combine and compare results from different software.
 
 Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all special cases that can be easily implemented by a few layers using `ggtree`.
 
