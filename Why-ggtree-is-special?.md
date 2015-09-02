@@ -170,6 +170,8 @@ For example, in `OutbreakTools`
 If `show.tip.label = FALSE`, the `df.tip` will be throw away when `p` was returned. Then it's impossible to add tip label. The only way is pass `show.tip.label=TRUE` at the very beginning when calling `plotggphy`. The implementations in `ggphylo` and `phyloseq` are similar. User have no idea to add related information if they are not pre-defined in those functions. 
 
 
+All these implementation parsing a tree as a collection of lines. If we want annotate taxa with related information, we should calculate node positions based on the position of lines. It's even harder if the `lines.df` doesn't contain information of mapping the line to node. Most of the users don't have that expertise and it's almost impossible to add new layer of related information.
+
 ## The design of `ggtree`
 
 `ggtree` is different with the following features:
@@ -180,6 +182,12 @@ If `show.tip.label = FALSE`, the `df.tip` will be throw away when `p` was return
 Firstly we separating parsing tree (including common software output) from visualization. Secondly We didn't create complex `plot` function, instead we extending `ggplot` to support tree objects.
 
 Tree is viewing via `geom_tree` layer that created in `ggtree` and complex tree view can be achieved via adding annotation layers that freely controlled by users. 
+
+```r
+tr <- rtree(30)
+ggplot(tr, aes(x, y)) + geom_tree()
+```
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot2.png)
 
 ~~update example here~~
 
