@@ -198,7 +198,7 @@ ggplot(tr, aes(x, y)) + geom_tree() + geom_point() + geom_tiplab()
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot.png)
 
-`ggtree` creates many help functions (e.g. `geom_tiplap()` in the example for adding tip labels) to highlight clade, annotate clade, classify taxa, rotate clade, rescale clade *etc.*. Although these functionalities can be found elsewhere, unlike software, functions implemented in `ggtree` are only building blocks and users have no restriction of employing these functionalities to create their own style to view a tree.
+`ggtree` creates many help functions (e.g. `geom_tiplap()` in the example for adding tip labels) to highlight clade, annotate clade, classify taxa, rotate clade, rescale clade *etc.*. Although these functionalities can be found elsewhere, unlike other software, functions implemented in `ggtree` are only building blocks and users have no restriction of employing these functionalities to create their own style to view a tree.
 
 Output files of common software are supported and evolution evidences can be viewed directly in a new layer. Results of different software analyzing a same tree can be merged. This make it easy to combine and compare results from different software.
 
