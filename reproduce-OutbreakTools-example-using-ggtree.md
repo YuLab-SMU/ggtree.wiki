@@ -24,9 +24,7 @@ In `ggtree`, it's very easy to reproduce such figure by adding a layer of locati
 ```r
 library(ggtree)
 tree <- x@trees[[1]]
-g <- ggtree(tree, right=T) + theme_tree2()
-## convert x axis to corresponding date
-g$data$x <- g$data$x * 365 + as.Date("2009-02-01")
+g <- ggtree(tree, right=T, mrsd="2009-09-30") + theme_tree2()
 g <- g + theme(panel.grid.major = element_line(color="grey"), 
                panel.grid.major.y=element_blank())
 
