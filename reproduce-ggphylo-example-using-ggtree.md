@@ -29,7 +29,7 @@ plot.args <- list(
 )
 do.call(ggphylo, plot.args)
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/ggphylo1.png)
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/ggphylo3.png)
 
 ## reproduce using ggtree
 In `ggtree`, `multiPhylo` object is supported.
@@ -43,13 +43,65 @@ ggtree(tree.list, ladderize=F, aes(color=.id)) + facet_wrap(~.id) +
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_multiPhylo.png)
 
-`ggtree` defined `fortify` method to convert tree object to `data.frame`, user can operate this `data.frame` to add more information, and use `ggplot` with `geom_tree` that defined in `ggtree` to add tree layer.
+In the `ggphylo` example, they set attributes based on internal node number. In my opinion, this is not commonly use, since most of the users have no idea of how taxa were mapping to internal node number.
+
+In `ggtree`, we created `%<+%` operator to add additional related information, it requires the first column to be taxa label. This is more commonly used since user already have the taxa label.
+
+To reproduce this case, we can employ `raxml` class, which is design to store `RAxML` bootstrapping analysis output, to store the `bootstrap` and `pop.size`.
+
 ```r
-df <- fortify(x, ladderize=F)
-df$bootstrap <- bootstraps
-df$pop.size <- pop.sizes
-ggplot(df, aes(x, y, color=bootstrap)) + geom_tree() + geom_point(aes(size=pop.size)) +  
-      scale_color_gradient(limits=c(50, 100), low="red", high="black") + 
-          geom_tiplab(size=3, color="black", hjust=-.5)
+xx=new("raxml", phylo=x, bootstrap=data.frame(node=1:getNodeNum(x), 
+                                              bootstrap=bootstraps, 
+                                              pop.size=pop.sizes)
+       )
+ggtree(xx, aes(color=bootstrap), ladderize=F, size=1.2) + 
+      geom_point(aes(size=pop.size), subset=.(bootstrap>50), color="black") + 
+         scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
+            scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
+               theme_tree2(legend.position="right") 
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo1.png)
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo_example.png)
+
+
+## benchmark
+
+```r
+draw_ggphylo <- function(x, bootstraps, pop.sizes) {
+	for (i in nodes(x)) {
+	x <- tree.set.tag(x, i, 'bootstrap', bootstraps[i])
+	x <- tree.set.tag(x, i, 'pop.size', pop.sizes[i]) }
+	plot.args <- list(
+   		x,
+   		line.color.by='bootstrap',
+   		line.color.scale=scale_colour_gradient(limits=c(50, 100), low='red', high='black'), 
+                                      node.size.by='pop.size',
+   		node.size.scale = scale_size_continuous(limits=c(0, 100000), 
+                    range=c(1, 5)), label.size=2
+	)
+	do.call(ggphylo, plot.args)
+}
+
+
+draw_ggtree <- function(x, bootstraps, pop.size) {
+	xx=new("raxml", phylo=x, bootstrap=data.frame(node=1:getNodeNum(x), 
+    	                                          bootstrap=bootstraps, 
+        	                                      pop.size=pop.sizes)
+       	)
+
+	ggtree(xx, aes(color=bootstrap), ladderize=F, size=1.2) + 
+    	  geom_point(aes(size=pop.size), subset=.(bootstrap>50), color="black") + 
+        	 scale_color_gradient(limits=c(50, 100), low="red", high="black")  + 
+            	scale_size_continuous(limits=c(0, 100000), range=c(1, 5)) +
+               		theme_tree2(legend.position="right") 
+}
+
+require(microbenchmark)
+
+bm <- microbenchmark(
+	ggphylo = draw_ggphylo(x, bootstraps, pop.sizes),
+	ggtree = draw_ggtree(x, bootstraps, pop.sizes),
+	times=100L
+)
+qplot(y=time, data=bm, color=expr) + scale_y_log10() + ggtitle("run time comparison")
+```
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo_time.png)
