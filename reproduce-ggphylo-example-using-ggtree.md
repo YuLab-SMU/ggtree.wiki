@@ -106,6 +106,14 @@ bm <- microbenchmark(
 	ggtree = draw_ggtree(x, bootstraps, pop.sizes),
 	times=100L
 )
+print(bm)
+## Unit: milliseconds
+ ##    expr        min         lq       mean     median         uq        max
+ ## ggphylo 1230.81977 1266.51639 1283.54395 1284.05280 1294.22355 1467.62436
+ ##  ggtree   30.40235   31.70079   33.48648   32.67046   34.05156   42.88493
+ ## neval
+ ##   100
+ ##   100
 qplot(y=time, data=bm, color=expr) + scale_y_log10() + ggtitle("run time comparison")
 ```
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_ggphylo_time.png)
