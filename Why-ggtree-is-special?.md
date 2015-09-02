@@ -202,11 +202,25 @@ ggplot(tr, aes(x, y)) + geom_tree() + geom_point() + geom_tiplab()
 
 Output files of common software are supported and evolution evidences can be viewed directly in a new layer. Results of different software analyzing a same tree can be merged. This make it easy to combine and compare results from different software.
 
+## reproduce examples from other packages using `ggtree`
+
 Plot functions defined in `ggphylo`, `OutbreakTools` and `phyloseq` are all special cases that can be easily implemented by a few layers using `ggtree`.
 
-+ [reproduce OutbreakTools tree view using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-OutbreakTools-example-using-ggtree)
+Please refer to the following links:
 
++ [reproduce ggphylo example using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-ggphylo-example-using-ggtree)
++ [reproduce OutbreakTools example using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-OutbreakTools-example-using-ggtree)
++ [reproduce phyloseq example using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-phyloseq-example-using-ggtree)
 
+As we mentioned above, tree views produced by `ggphylo`, `OutbreakTools` and `phyloseq` are not extensible. This is actually not because they create complex function for specific data and needs. We can create equivalent functions using `ggtree` for that specific need and assume specific data input. With `ggtree`, such implementations are extensible, we still have ability to add new layers, to create more complex tree view.
+
+`ggphylo`, `OutbreakTools` and `phyloseq` are all good implementation to answer specific question, while `ggtree` is designed as a general framework of viewing and annotating diverse meta-data. We aims to provide flexible and powerful tree annotator without restriction.
+
+The differences between `ggtree` and other packages is not only the designed, but more fundamentally/basically of how we parse a tree (`ggtree` parses a tree as a collection of taxa while others parse a tree as a collection of lines). It's different from other tree viewers at the very beginning.
+
+## run time benchmark
+
+We use `ggtree` to reproduce examples of other packages and compare the running time. The following figure summarize the run time comparison by normalizing run time with `ggtree`.
 
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/run_time.png)
 
