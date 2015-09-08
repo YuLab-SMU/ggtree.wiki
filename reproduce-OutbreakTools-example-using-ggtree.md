@@ -1,4 +1,8 @@
-## OutbreakTools example
+## reproduce OutbreakTools example using ggtree
+
+### OutbreakTools example
+
+
 This example is presented in [vignette](https://github.com/cran/OutbreakTools/blob/master/vignettes/OutbreakTools.Rnw) of `OutbreakTools`.
 
 ```r
@@ -7,78 +11,63 @@ data(FluH1N1pdm2009)
 attach(FluH1N1pdm2009)
 
 x <- new("obkData", individuals = individuals, dna = FluH1N1pdm2009$dna,
-      dna.individualID = samples$individualID, dna.date = samples$date,
-      trees = FluH1N1pdm2009$trees)
+         dna.individualID = samples$individualID, dna.date = samples$date,
+         trees = FluH1N1pdm2009$trees)
 
 p <- plotggphy(x, ladderize = TRUE, branch.unit = "year",
                tip.color = "location", tip.size = 3, tip.alpha = 0.75)
 ```
+
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
 
-In this figure, it use `Date` as x-axis and annotate the tree with `Location`. In epidemic `time` and `location` that isolate the virus is important information and `plotggphy` is designed for viewing such information.
+In this figure, it use `Date` for x-axis and the tree was annotated with `Location`. In an epidemic, `time` and `location` that of the virus sampled is important information and `plotggphy` is designed for viewing such information.
 
-## reproduce using ggtree
+### reproduce using ggtree
 
 In `ggtree`, it's very easy to reproduce such figure by adding a layer of location information.
 
 ```r
 library(ggtree)
-tree <- x@trees[[1]]
-g <- ggtree(tree, right=T, mrsd="2009-09-30", as.Date=TRUE) + theme_tree2()
-g <- g + theme(panel.grid.major = element_line(color="grey"), 
-               panel.grid.major.y=element_blank())
 
-## extract location info
-meta.df <- x@dna@meta
-meta.df <- data.frame(taxa=rownames(meta.df), meta.df)
-loc <- x@individuals
-loc <- data.frame(individualID=rownames(loc), loc)
-meta_loc <- merge(meta.df, loc, by="individualID")
-meta_loc <- meta_loc[,-1]
+draw_OutbreakTools_ggtree <- function(x) {
+    tree <- x@trees[[1]]
+    g <- ggtree(tree, right=T, mrsd="2009-09-30", as.Date=TRUE) + theme_tree2()
+    g <- g + theme(panel.grid.major = element_line(color="grey"), 
+                   panel.grid.major.y=element_blank())
+    
+    ## extract location info
+    meta.df <- x@dna@meta
+    meta.df <- data.frame(taxa=rownames(meta.df), meta.df)
+    loc <- x@individuals
+    loc <- data.frame(individualID=rownames(loc), loc)
+    meta_loc <- merge(meta.df, loc, by="individualID")
+    meta_loc <- meta_loc[,-1]
+    
+    ## attach additional information to tree view via %<+% operator 
+    ## that was created in ggtree
+    g <- g %<+% meta_loc
+    
+    g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
+        theme(legend.position="right") + 
+            scale_color_brewer("location", palette="Spectral")
+}
 
-## attach additional information to tree view via %<+% operator 
-## that was created in ggtree
-g <- g %<+% meta_loc
-
-g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
-    theme(legend.position="right") + 
-      scale_color_brewer("location", palette="Spectral")
+draw_OutbreakTools_ggtree(x)
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/1ba5ab98e5330ddc4082161258927470ae0dbaec/Bioconductor/ggtree/reproduce_outbreaktools.png)
 
-## benchmark
+![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/1ba5ab98e5330ddc4082161258927470ae0dbaec/Bioconductor/ggtree/reproduce_outbreaktools.png)
+	
+### benchmark
+
 ```r
 require(microbenchmark)
 
-draw_ggtree <- function(x) {
-	tree <- x@trees[[1]]
-	g <- ggtree(tree, right=T, mrsd="2009-09-30") + theme_tree2()
-	g <- g + theme(panel.grid.major = element_line(color="grey"), 
-	               panel.grid.major.y=element_blank())
-
-	## extract location info
-	meta.df <- x@dna@meta
-	meta.df <- data.frame(taxa=rownames(meta.df), meta.df)
-	loc <- x@individuals
-	loc <- data.frame(individualID=rownames(loc), loc)
-	meta_loc <- merge(meta.df, loc, by="individualID")
-	meta_loc <- meta_loc[,-1]
-
-	## attach additional information to tree view via %<+% operator 
-	## that was created in ggtree
-	g <- g %<+% meta_loc
-
-	g + geom_tippoint(aes(color=location), size=3, alpha=.75) + 
-	    theme(legend.position="right") + 
-	      scale_color_brewer("location", palette="Spectral")
-}
-
 bm <- microbenchmark(
-	OutbreakTools = plotggphy(x, ladderize = TRUE, branch.unit = "year",
-                   tip.color = "location", tip.size = 3, tip.alpha = 0.75),
-   	ggtree = draw_ggtree(x),
-	times=100L
-)
+    OutbreakTools = plotggphy(x, ladderize = TRUE, branch.unit = "year",
+        tip.color = "location", tip.size = 3, tip.alpha = 0.75),
+    ggtree = draw_OutbreakTools_ggtree(x),
+    times=100L
+    )
 
 print(bm)
 ## Unit: milliseconds
@@ -90,3 +79,4 @@ qplot(y=time, data=bm, color=expr)  + ggtitle("run time comparison")
 ```
 
 ![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_OutbreakTools_time.png)
+
