@@ -8,7 +8,7 @@ Sometimes I may write blog post to introduce new functions which may not be avai
 
 You can download the `devel` version of `ggtree` from [http://bioconductor.org/packages/devel/bioc/html/ggtree.html](http://bioconductor.org/packages/devel/bioc/html/ggtree.html) and install it, or install the github version of `ggtree`.
 
-This also applied to my other packages, including `GOSemSim`, `DOSE`, `clusterProfiler`, `ReactomePA` and `ChIPseeker`. If you got the `could not find function` error, upgrade your installation to latest release. If the error still exists after upgrade to latest release, you need to install the devel version.
+This also applied to other of my packages, including `GOSemSim`, `DOSE`, `clusterProfiler`, `ReactomePA` and `ChIPseeker`. If you got the `could not find function` error, upgrade your installation to latest release. If the error still exists after upgrade to latest release, you need to install the devel version.
 
 
 
