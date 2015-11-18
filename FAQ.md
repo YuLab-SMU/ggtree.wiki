@@ -1,3 +1,6 @@
++ [Could not find function](https://github.com/GuangchuangYu/ggtree/wiki/FAQ#could-not-find-function)
+
+
 # Could not find function 
 
 If you got [this error](https://github.com/GuangchuangYu/ggtree/issues/12), please make sure you are using the latest R and `ggtree`. 
