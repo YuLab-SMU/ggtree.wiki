@@ -1,5 +1,5 @@
 + [Could not find function](https://github.com/GuangchuangYu/ggtree/wiki/FAQ#could-not-find-function)
-
++ [Tip label truncated](https://github.com/GuangchuangYu/ggtree/wiki/FAQ#tip-label-truncated)
 
 # Could not find function 
 
