@@ -13,6 +13,20 @@ You can download the `devel` version of `ggtree` from [http://bioconductor.org/p
 
 This also applied to other of my packages, including `GOSemSim`, `DOSE`, `clusterProfiler`, `ReactomePA` and `ChIPseeker`. If you got the `could not find function` error, upgrade your installation to latest release. If the error still exists after upgrade to latest release, you need to install the devel version.
 
+# Tip label truncated
 
+ggplot2 can't auto adjust xlim based on added text. 
+
+```r
+library(ggtree)
+## example tree from https://support.bioconductor.org/p/72398/
+tree<-read.tree(text="(Organism1.006G249400.1:0.03977,(Organism2.022118m:0.01337,(Organism3.J34265.1:0.00284,Organism4.G02633.1:0.00468)0.51:0.0104):0.02469);")
+ggtree(tree) + geom_tiplab()
+```
+This is because the units are in two different spaces (data and pixel). Users can use xlim to allocate more space for tip label.
+
+```r
+ggtree(tree) + geom_tiplab() + xlim(0, 0.06)
+```
 
 
