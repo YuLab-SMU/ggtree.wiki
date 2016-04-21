@@ -24,3 +24,14 @@ If you want to share your experience, please provide the following information:
 Different Linux distributions use different package manager (e.g. yum and apt) and package name may different slightly, so these information are needed for users to install dependent library (e.g. libtiff) for `R` package.
 
 
+
+## EBImage
+
+EBImage is used to read pictures (e.g. Phylopic or user's own pictures) and it depends on a number of third-party packages, including `tiff` and `fftwtools`.
+
+On `RedHat`-based Linux distributions, you need to install `libtiff-devel` and `fftw-devel`.
+
+```
+sudo yum install libtiff-devel fftw-devel
+```
+
