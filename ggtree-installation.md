@@ -3,6 +3,7 @@ Install `ggtree` is easy, follow the guide in the page, <http://bioconductor.org
 ```r
 ## try http:// if https:// URLs are not supported
 source("https://bioconductor.org/biocLite.R")
+# biocLite("BiocUpgrade") # you may need this
 biocLite("ggtree")
 ```
 
