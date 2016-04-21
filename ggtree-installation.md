@@ -35,3 +35,8 @@ On `RedHat`-based Linux distributions, you need to install `libtiff-devel` and `
 sudo yum install libtiff-devel fftw-devel
 ```
 
+On Ubuntu, you need to install: 
+```
+sudo apt-get install fftw3 libfftw3-dev libtiff4-dev
+```
+
