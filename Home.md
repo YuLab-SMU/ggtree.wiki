@@ -6,5 +6,5 @@
 + [reproduce phyloseq example using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-phyloseq-example-using-ggtree)
 + [reproduce figtree example using ggtree](https://github.com/GuangchuangYu/ggtree/wiki/reproduce-figtree-example-using-ggtree)
 + [Derivative tools](https://github.com/GuangchuangYu/ggtree/wiki/Derivative-Tools)
-+ [User comments](https://github.com/GuangchuangYu/ggtree/wiki/user-comments).
++ [User comments](http://guangchuangyu.github.io/2016/02/tweets-of-ggtree/).
 
