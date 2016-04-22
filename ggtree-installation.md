@@ -30,13 +30,13 @@ Different Linux distributions use different package manager (e.g. yum and apt) a
 
 EBImage is used to read pictures (e.g. Phylopic or user's own pictures) and it depends on a number of third-party packages, including `tiff` and `fftwtools`.
 
-On `RedHat`-based Linux distributions, you need to install `libtiff-devel` and `fftw-devel`.
+On `RedHat`, you need to install:
 
 ```
 sudo yum install libtiff-devel fftw-devel
 ```
 
-On Ubuntu, you need to install: 
+On `Ubuntu`, you need to install: 
 ```
 sudo apt-get install fftw3 libfftw3-dev libtiff4-dev
 ```
