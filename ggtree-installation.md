@@ -18,11 +18,11 @@ If you solved your installation problem, please help editing this page. It will 
 If you want to share your experience, please provide the following information:
 
 + Operating System
-+ package manager
-+ package name
++ Package manager
++ Package/library name
 + R package
 
-Different Linux distributions use different package manager (e.g. yum and apt) and package name may different slightly, so these information are needed for users to install dependent library (e.g. libtiff) for `R` package.
+Different Linux distributions use different package manager (e.g. yum and apt) and package name may different slightly, so these information are needed for users to install dependent library (e.g. `libtiff`) for `R` package (e.g. `EBImage`).
 
 
 
