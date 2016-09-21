@@ -38,6 +38,6 @@ sudo yum install libtiff-devel fftw-devel
 
 On `Ubuntu 16.04.1 LTS`, you need to install: 
 ```
-sudo apt-get install libfftx3-3 libfftw3-dev libtiff5-dev
+sudo apt-get install libfftw3-3 libfftw3-dev libtiff5-dev
 ```
 
