@@ -1,7 +1,7 @@
 ## Figtree example
 
 `FigTree` is designed for viewing beast output as demonstrated by their example data:
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/2015/Screenshot%202015-03-10%2018.15.57.png)
+![](https://guangchuangyu.github.io/blog_images/2015/Screenshot%202015-03-10%2018.15.57.png)
 
 ## reproduce using ggtree
 BEAST output is well supported by `ggtree` and it's easy to reproduce such a tree view. `ggtree` supports parsing beast output by `read.beast` function. We can visualize the tree directly by using `ggtree` function. Since this is a time scale tree, we can set the parameter mrsd to most recent sampling date.
