@@ -34,15 +34,15 @@ Using `ggplot2` can't guarantees that the grammar of graphics is supported. The 
 # Comparison to Other Packages
 ## ggphylo
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2011.47.36.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2011.47.36.png)
 
 This package is designed for viewing phylogenetic tree with alignment. It has not updated since 2012, and the alignment part is not yet implemented.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.41.25.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.41.25.png)
 
 > PS. Viewing phylogenetic tree with alignment is supported in `ggtree`.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.28.46.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/ggphylo/Screenshot%202015-08-05%2013.28.46.png)
 
 The way to view a tree in [ggphylo](https://github.com/gjuggler/ggphylo/blob/master/R/tree.plot.r) is quite strictly pre-defined, yet with some parameters to control the view.
 
@@ -50,35 +50,35 @@ As shown in the screenshot, it created several `data.frame` and the tree was dra
 
 ## OutbreakTools
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2011.39.41.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2011.39.41.png)
 
 [OutbreakTools](https://github.com/cran/OutbreakTools) is designed for disease outbreak analysis and viewing phylogenetic tree is not its major focus.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-30%2018.41.00.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-30%2018.41.00.png)
 
 The tree view function `plotggphy` is only applicable to `obkData` class defined within this package. It cannot view the phylogenetic tree parsing from the `newick` file directly.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2014.11.27.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/OutbreakTools/Screenshot%202015-08-05%2014.11.27.png)
 
 As shown in the screenshot, it has similar design with `ggphylo` that creates several `data.frame` and draws the tree via `p <- ggplot(data=df.edge)`. It also parses a tree into a collection of lines.
 
 ## phyloseq
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.18.33.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.18.33.png)
 
 [phyloseq](https://github.com/joey711/phyloseq) is designed for viewing microbiome census data. 
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-30%2018.34.28.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-30%2018.34.28.png)
 
 The tree viewer defined in `phyloseq` only works with `phyloseq` class. It also cannot view the tree parsing by `newick` file directly.
 
 Internally, it calls `ape` to calculate edge positions.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.46.20.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.46.20.png)
 
 It draws horizontal lines followed by vertical lines.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/phyloseq/Screenshot%202015-08-05%2014.49.09.png)
  
 ## Common drawbacks 
 1. designed for specific need
@@ -202,7 +202,7 @@ Please refer to the following links:
 
 To compare the run time of these three packages (`phyloseq`, `OutbreakTools` & `ggphylo`) with `ggtree`, we ran the example (mentioned above) from each of these packages with their own as well as with `ggtree`. Each example was replicated 100 times in each of which the run time was recorded. We normalized their run time by dividing with the run time of corresponding example run in `ggtree`. In general, `ggtree` runs faster than other packages.
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/run_time.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/run_time.png)
 
 
 
@@ -221,7 +221,7 @@ Tree is viewed via `geom_tree` layer that was created in `ggtree`. complex tree 
 tr <- rtree(30)
 ggplot(tr, aes(x, y)) + geom_tree()
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot2.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggplot2.png)
 
 The `ggtree` function is just a shortcut of `ggplot() + geom_tree() + xlab(NULL)+ylab(NULL) + theme_tree()`.
 
@@ -230,7 +230,7 @@ We parse a tree as a collection of taxa, and only taxaon (node) positions are re
 ```r
 ggplot(tr, aes(x, y)) + geom_tree() + geom_point() + geom_tiplab()
 ```
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggplot.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggplot.png)
 
 `ggtree` offers many helper functions (e.g. `geom_tiplap()` in the example for adding tip labels) to highlight clade, annotate clade, classify taxa, rotate clade, rescale clade *etc.*. Although these functionalities can be found elsewhere (mostly piece by piece), unlike other software, functions implemented in `ggtree` are only building blocks and users are not imposed restriction of employing these functionalities to create their own style to view a tree.
 
