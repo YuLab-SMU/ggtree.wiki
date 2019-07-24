@@ -23,4 +23,4 @@ ggtree(x, right=TRUE, mrsd="2014-04-02", aes(color=height)) + theme_tree2() +
 
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/2015/Screenshot%202015-03-10%2018.16.14.png)
+![](https://guangchuangyu.github.io/blog_images/2015/Screenshot%202015-03-10%2018.16.14.png)
