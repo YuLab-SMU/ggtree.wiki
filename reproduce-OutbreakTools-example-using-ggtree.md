@@ -18,7 +18,7 @@ p <- plotggphy(x, ladderize = TRUE, branch.unit = "year",
                tip.color = "location", tip.size = 3, tip.alpha = 0.75)
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
+![](https://raw.githubusercontent.com/GuangchuangYu/blog_images/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
 
 In this figure, it use `Date` for x-axis and the tree was annotated with `Location`. In an epidemic, `time` and `location` that of the virus sampled is important information and `plotggphy` is designed for viewing such information.
 
