@@ -18,7 +18,7 @@ p <- plotggphy(x, ladderize = TRUE, branch.unit = "year",
                tip.color = "location", tip.size = 3, tip.alpha = 0.75)
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/blog_images/master/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/OutbreakTools/example.png)
 
 In this figure, it use `Date` for x-axis and the tree was annotated with `Location`. In an epidemic, `time` and `location` that of the virus sampled is important information and `plotggphy` is designed for viewing such information.
 
@@ -55,7 +55,7 @@ draw_OutbreakTools_ggtree <- function(x) {
 draw_OutbreakTools_ggtree(x)
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/1ba5ab98e5330ddc4082161258927470ae0dbaec/Bioconductor/ggtree/reproduce_outbreaktools.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/reproduce_outbreaktools.png)
 	
 ### benchmark
 
@@ -78,5 +78,5 @@ print(bm)
 qplot(y=time, data=bm, color=expr)  + ggtitle("run time comparison")
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_OutbreakTools_time.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggtree_OutbreakTools_time.png)
 
