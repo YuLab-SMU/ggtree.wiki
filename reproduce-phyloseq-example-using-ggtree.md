@@ -12,7 +12,7 @@ GP.chl <- subset_taxa(GP, Phylum=="Chlamydiae")
 plot_tree(GP.chl, color="SampleType", shape="Family", label.tips="Genus", size="Abundance")
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/related_pkg/phyloseq/phyloseq.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/related_pkg/phyloseq/phyloseq.png)
 
 ### reproduce using ggtree
 
@@ -45,7 +45,7 @@ draw_phyloseq_ggtree <- function(phyloseq) {
 draw_phyloseq_ggtree(GP.chl)
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggtree_phyloseq.png)
 
 `Abundance` points were adjusted to prevent overlap. We provide `gheatmap` function to visualize heatmap next to the tree, which may facilitate users to interpret certain types of data.
 
@@ -53,7 +53,7 @@ draw_phyloseq_ggtree(GP.chl)
 
 We can also use different dots and symbols to encode more information by aligning them vertically using `SampleType`. 
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq3.png)
+![](https:/guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggtree_phyloseq3.png)
 
 
 ### benchmark
@@ -75,5 +75,5 @@ print(bm)
 ##    ggtree 76.07785 77.71069 80.66713 79.44528 83.01084  91.1686   100
 ```
 
-![](https://raw.githubusercontent.com/GuangchuangYu/ygc_name/master/Bioconductor/ggtree/ggtree_phyloseq_time.png)
+![](https://guangchuangyu.github.io/blog_images/Bioconductor/ggtree/ggtree_phyloseq_time.png)
 
