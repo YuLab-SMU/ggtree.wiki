@@ -1,3 +1,8 @@
+
+# Note: The ggtree wiki is no longer maintained, please use the following link instead!
+
+<https://yulab-smu.github.io/treedata-book/>
+
 # `ggtree` innovations
 
 Innovations of `ggtree` include:
